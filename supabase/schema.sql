@@ -159,7 +159,10 @@ create policy "mp_inquiries_owner_read" on public.mp_property_inquiries
 grant select on public.mp_property_listings, public.mp_property_media to anon, authenticated;
 grant insert, update, delete on public.mp_property_listings to authenticated;
 grant select, insert, delete on public.mp_property_media to authenticated;
-grant select, insert, update on public.mp_profiles to authenticated;
+-- Column-level grants prevent users from assigning themselves the admin role.
+revoke insert, update on public.mp_profiles from authenticated;
+grant insert (user_id, display_name, phone) on public.mp_profiles to authenticated;
+grant update (display_name, phone, updated_at) on public.mp_profiles to authenticated;
 grant insert on public.mp_property_inquiries to anon, authenticated;
 grant select on public.mp_property_inquiries to authenticated;
 
