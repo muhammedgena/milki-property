@@ -41,7 +41,9 @@ function clean(body = {}) {
   if (!allowedPurposes.includes(purpose)) throw new Error("Choose sale or rent.");
   if (!city || city.length > 100) throw new Error("Enter a valid city.");
   if (!Number.isFinite(price) || price <= 0 || price > 999999999999) throw new Error("Enter a valid price in ETB.");
-  for (const n of [bedrooms, bathrooms, area_sqm]) if (n !== null && (!Number.isFinite(n) || n < 0)) throw new Error("Check bedrooms, bathrooms and area.");
+  if (bedrooms !== null && (!Number.isSafeInteger(bedrooms) || bedrooms < 0)) throw new Error("Bedrooms must be a whole number of zero or more.");
+  if (bathrooms !== null && (!Number.isSafeInteger(bathrooms) || bathrooms < 0)) throw new Error("Bathrooms must be a whole number of zero or more.");
+  if (area_sqm !== null && (!Number.isFinite(area_sqm) || area_sqm <= 0)) throw new Error("Area size must be greater than zero.");
   if (image_url && (!/^https:\/\//i.test(image_url) || image_url.length > 1000)) throw new Error("Photo URL must start with https://.");
   if (contact_phone.length > 40) throw new Error("Phone number is too long.");
   return { title, description, property_type, purpose, city, area: area || null, price, bedrooms, bathrooms, area_sqm, image_url: image_url || null, contact_phone: contact_phone || null };
@@ -112,7 +114,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ message: "Property archived." });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Request failed.";
-    if (/Title must|Description is|Choose|Enter a valid|Check bedrooms|Photo URL|Phone number/.test(message)) {
+    if (/Title must|Description is|Choose|Enter a valid|Bedrooms must|Bathrooms must|Area size must|Photo URL|Phone number/.test(message)) {
       return res.status(400).json({ error: message });
     }
     console.error("MILKI PROPERTY owner API error:", message);
