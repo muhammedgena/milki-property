@@ -84,7 +84,7 @@ async function loadProperties(){
       const photo=cover?'<img src="'+esc(cover)+'" alt="'+esc(p.title)+'" loading="lazy" onerror="this.parentElement.style.background=\\'#e5ebe2\\';this.remove()">':'';
       const gallery=(p.media||[]).length?'<div class="media-thumbs">'+p.media.map(m=>m.media_type==='photo'?'<a href="'+esc(m.url)+'" target="_blank" rel="noopener"><img src="'+esc(m.url)+'" alt="Property photo" loading="lazy"></a>':'<video src="'+esc(m.url)+'" controls preload="metadata"></video>').join('')+'</div>':'';
       const features=[p.bedrooms!=null?esc(p.bedrooms)+' beds':'',p.bathrooms!=null?esc(p.bathrooms)+' baths':'',p.area_sqm?esc(p.area_sqm)+' m²':''].filter(Boolean).join(' · ');
-      return '<article class="property"><div class="photo">'+photo+'<span class="tag">'+purposeLabel+'</span></div><div class="pbody">'+gallery<div class="price">ETB '+money(p.price)+' <small>/ '+(p.purpose==='rent'?'rent':'price')+'</small></div><h3>'+esc(p.title)+'</h3><div class="location">⌖ '+location+'</div><div class="features"><span>'+typeLabel+'</span>'+(features?'<span>'+features+'</span>':'')+'</div></div></article>';
+      return '<article class="property"><div class="photo">'+photo+'<span class="tag">'+purposeLabel+'</span></div><div class="pbody">'+gallery+'<div class="price">ETB '+money(p.price)+' <small>/ '+(p.purpose==='rent'?'rent':'price')+'</small></div><h3>'+esc(p.title)+'</h3><div class="location">⌖ '+location+'</div><div class="features"><span>'+typeLabel+'</span>'+(features?'<span>'+features+'</span>':'')+'</div></div></article>';
     }).join('');
   }catch(error){showEmpty(error.message==='Failed to fetch'?'Could not connect to the listings service. Please try again later.':error.message);}
 }
