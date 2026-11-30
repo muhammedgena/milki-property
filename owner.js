@@ -1,7 +1,10 @@
 import { createAuthClient } from "https://esm.sh/@neon/auth@latest";
 
-const AUTH_URL = "https://ep-muddy-block-bgroan3n.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth";
-const auth = createAuthClient(AUTH_URL);
+const authConfigResponse = await fetch("/api/auth-config", { headers: { Accept: "application/json" }, cache: "no-store" });
+if (!authConfigResponse.ok) throw new Error("Secure sign-in is temporarily unavailable.");
+const authConfig = await authConfigResponse.json();
+if (!authConfig.auth_url) throw new Error("Authentication is not configured for this environment.");
+const auth = createAuthClient(authConfig.auth_url);
 const root = document.getElementById("owner-app");
 if (!root) throw new Error("Owner dashboard mount point is missing.");
 
