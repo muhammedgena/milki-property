@@ -16,7 +16,7 @@ export default async function handler(req, res) {
     const type = String(req.query.type || "").toLowerCase();
     const purpose = String(req.query.purpose || "").toLowerCase();
 
-    const allowedTypes = ["house", "apartment", "land", "commercial"];
+    const allowedTypes = ["house", "apartment", "land", "commercial", "vehicle"];
     const allowedPurposes = ["sale", "rent"];
     const selectedType = allowedTypes.includes(type) ? type : null;
     const selectedPurpose = allowedPurposes.includes(purpose) ? purpose : null;
