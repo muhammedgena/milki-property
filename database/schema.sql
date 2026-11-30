@@ -28,3 +28,8 @@ CREATE INDEX IF NOT EXISTS mp_properties_public_idx
 -- Keep DATABASE_URL server-side in Vercel. Never expose it in browser code.
 -- Add property submission, owner accounts and admin moderation only after
 -- authentication and role-based authorization have been implemented.
+
+-- Owner identity fields for authenticated property submissions.
+ALTER TABLE public.mp_properties ADD COLUMN IF NOT EXISTS owner_id TEXT;
+ALTER TABLE public.mp_properties ADD COLUMN IF NOT EXISTS contact_phone TEXT;
+CREATE INDEX IF NOT EXISTS mp_properties_owner_idx ON public.mp_properties (owner_id, created_at DESC);
