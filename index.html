@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123c35">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MILKI PROPERTY">
 <meta name="description" content="MILKI PROPERTY helps you discover homes, land and commercial properties for sale or rent across Ethiopia.">
 <title>MILKI PROPERTY | Find a place to belong</title>
 <style>
@@ -113,6 +117,7 @@ chips.forEach(chip=>chip.addEventListener('click',()=>{chips.forEach(c=>c.classL
 form.addEventListener('submit',e=>{e.preventDefault();loadProperties();document.getElementById('properties').scrollIntoView({behavior:'smooth'});});
 loadProperties();
 loadVehicles();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}
 </script>
 <script type="module" src="/owner.js"></script>
 </body></html>
