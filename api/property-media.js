@@ -1,6 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 import { createRemoteJWKSet, jwtVerify } from "jose";
-import { S3Client, PutObjectCommand, DeleteObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, PutObjectCommand, DeleteObjectCommand, HeadObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 const jwks = process.env.NEON_AUTH_JWKS_URL ? createRemoteJWKSet(new URL(process.env.NEON_AUTH_JWKS_URL)) : null;
@@ -51,6 +51,8 @@ export default async function handler(req,res){
    if(action==="register"){
     const key=String(object_key||""); const spec=types[String(content_type||"").toLowerCase()]; const size=Number(size_bytes);
     if(!spec||!key.startsWith(owner+"/"+id+"/")||!Number.isSafeInteger(size)||size<=0||size>spec.max)return res.status(400).json({error:"Invalid media upload details."});
+    const head=await s3.send(new HeadObjectCommand({Bucket:bucket,Key:key}));
+    if(Number(head.ContentLength)!==size||head.ContentType!==content_type)return res.status(400).json({error:"Uploaded file verification failed. Please upload again."});
     const rows=await sql`INSERT INTO public.mp_property_media(property_id,owner_id,media_type,object_key,content_type,size_bytes) VALUES(${id},${owner},${spec.kind},${key},${content_type},${size}) RETURNING id,media_type,object_key,content_type,size_bytes,created_at`;
     const url=process.env.AWS_ENDPOINT_URL_S3.replace(/\/$/,"")+"/"+bucket+"/"+key;
     return res.status(201).json({media:{...rows[0],url}});
