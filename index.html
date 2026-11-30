@@ -48,6 +48,40 @@
 document.getElementById('year').textContent=new Date().getFullYear();
 const chips=[...document.querySelectorAll('.chip')];
 chips.forEach(chip=>chip.addEventListener('click',()=>{chips.forEach(c=>c.classList.remove('active'));chip.classList.add('active');}));
-document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('properties').scrollIntoView({behavior:'smooth'});});
+
+const cardsEl=document.getElementById('cards');
+let activeFilter='all';
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const typeLabel=value=>({house:'House',apartment:'Apartment',land:'Land',commercial:'Commercial'}[value]||value);
+const money=value=>new Intl.NumberFormat('en-ET',{maximumFractionDigits:0}).format(Number(value||0));
+async function loadProperties(){
+  cardsEl.innerHTML='<div class="empty">Loading available properties…</div>';
+  const params=new URLSearchParams();
+  const keyword=document.getElementById('keyword').value.trim();
+  const type=document.getElementById('type').value;
+  const purpose=document.getElementById('purpose').value;
+  if(type!=='all')params.set('type',type.toLowerCase());
+  if(purpose!=='all')params.set('purpose',purpose==='For sale'?'sale':'rent');
+  if(keyword)params.set('q',keyword);
+  if(activeFilter==='For sale')params.set('purpose','sale');
+  else if(activeFilter==='For rent')params.set('purpose','rent');
+  else if(['Land','House','Apartment'].includes(activeFilter))params.set('type',activeFilter.toLowerCase());
+  try{
+    const response=await fetch('/api/properties?'+params.toString(),{headers:{'Accept':'application/json'}});
+    const data=await response.json();
+    if(!response.ok||!data.ok)throw new Error(data.error||'Could not load listings');
+    if(!data.properties.length){
+      cardsEl.innerHTML='<div class="empty"><strong>No published properties yet.</strong><br>Approved property listings will appear here.</div>';
+      return;
+    }
+    cardsEl.innerHTML=data.properties.map(p=>'<article class="property"><div class="photo" style="display:grid;place-items:center;background:#eaf0e8;color:#527064;font-size:42px">⌂</div><div class="pbody"><span class="tag">'+esc(typeLabel(p.property_type))+' · '+(p.purpose==='sale'?'For sale':'For rent')+'</span><div class="price">'+esc(p.currency||'ETB')+' '+esc(money(p.price))+' <small>'+(p.purpose==='rent'?' / rent':'')+'</small></div><h3>'+esc(p.title)+'</h3><div class="location">⌖ '+esc([p.area,p.city].filter(Boolean).join(', '))+'</div><div class="features">'+(p.bedrooms!=null?'<span>🛏 '+esc(p.bedrooms)+' beds</span>':'')+(p.bathrooms!=null?'<span>▣ '+esc(p.bathrooms)+' baths</span>':'')+(p.area_sqm!=null?'<span>▱ '+esc(p.area_sqm)+' m²</span>':'')+'</div></div></article>').join('');
+  }catch(error){
+    cardsEl.innerHTML='<div class="empty"><strong>Listings could not be loaded.</strong><br>The property service is not connected yet. Please try again later.</div>';
+  }
+}
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();loadProperties();document.getElementById('properties').scrollIntoView({behavior:'smooth'});});
+chips.forEach(chip=>chip.addEventListener('click',()=>{activeFilter=chip.dataset.filter;loadProperties();}));
+loadProperties();
+
 </script>
 </body></html>
