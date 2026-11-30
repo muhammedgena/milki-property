@@ -8,8 +8,8 @@ export default async function handler(req, res) {
   if (!process.env.DATABASE_URL) return res.status(503).json({ error: "Listings database is not configured." });
   try {
     const sql = neon(process.env.DATABASE_URL);
-    const action = ["sale", "rent"].includes(String(req.query.action || "").toLowerCase())
-      ? String(req.query.action).toLowerCase() : null;
+    const requestedPurpose = String(req.query.purpose || req.query.action || "").toLowerCase();
+    const action = ["sale", "rent"].includes(requestedPurpose) ? requestedPurpose : null;
     const q = String(req.query.q || "").trim().slice(0, 100);
     const search = q ? `%${q.replace(/[\\%_]/g, "\\$&")}%` : null;
     const vehicles = await sql`
