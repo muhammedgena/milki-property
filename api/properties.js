@@ -24,7 +24,9 @@ export default async function handler(req, res) {
 
     const properties = await sql`
       SELECT id, title, description, property_type, purpose, price, currency,
-             city, area, bedrooms, bathrooms, area_sqm, image_url, created_at
+             city, area, bedrooms, bathrooms, area_sqm, image_url, created_at,
+             (SELECT COALESCE(json_agg(json_build_object('id',m.id,'media_type',m.media_type,'object_key',m.object_key)), '[]'::json)
+              FROM public.mp_property_media m WHERE m.property_id = public.mp_properties.id) AS media
       FROM public.mp_properties
       WHERE status = 'published'
         AND (${selectedType}::text IS NULL OR property_type = ${selectedType})
@@ -40,6 +42,8 @@ export default async function handler(req, res) {
     `;
 
     res.setHeader("Cache-Control", "s-maxage=30, stale-while-revalidate=120");
+    const mediaBase = (process.env.AWS_ENDPOINT_URL_S3 || "").replace(/\/$/,"") + "/" + (process.env.PROPERTY_MEDIA_BUCKET || "property-media") + "/";
+    for (const item of properties) item.media = (item.media || []).map(m => ({ ...m, url: mediaBase + m.object_key }));
     return res.status(200).json({ properties });
   } catch (error) {
     console.error("MILKI PROPERTY listings API error:", error?.message || "unknown");
