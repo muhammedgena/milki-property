@@ -113,6 +113,35 @@ $("login-form").addEventListener("submit", async event => {
     message(error.message || "Sign in failed or this account is not an administrator.", true);
   } finally { button.disabled = false; }
 });
+$("show-forgot").addEventListener("click", () => {
+  $("forgot-email").value = $("login-form").elements.email.value.trim();
+  $("forgot-form").classList.remove("hidden");
+  $("login-form").classList.add("hidden");
+  $("show-forgot").classList.add("hidden");
+  message("Enter the email address for your account. We will send a reset link if an account matches.");
+});
+$("hide-forgot").addEventListener("click", () => {
+  $("forgot-form").classList.add("hidden");
+  $("login-form").classList.remove("hidden");
+  $("show-forgot").classList.remove("hidden");
+  $("message").className = "message";
+});
+$("forgot-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const email = $("forgot-email").value.trim();
+  const button = $("forgot-submit");
+  button.disabled = true;
+  try {
+    const result = await auth.requestPasswordReset({
+      email,
+      redirectTo: new URL("/reset-password.html", window.location.origin).toString()
+    });
+    if (result.error) throw new Error(result.error.message || "Could not request a password reset.");
+    message("If an account exists for this email, a password reset link has been sent. Please check your inbox and spam folder.");
+  } catch (error) {
+    message(error.message || "Could not request a password reset. Please try again later.", true);
+  } finally { button.disabled = false; }
+});
 $("signout").addEventListener("click", async () => {
   try { await auth.signOut(); showLogin(); message("You have signed out."); }
   catch (error) { message(error.message || "Could not sign out.", true); }
