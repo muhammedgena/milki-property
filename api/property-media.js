@@ -43,7 +43,7 @@ export default async function handler(req,res){
     const size=Number(size_bytes);
     if(!spec||!Number.isSafeInteger(size)||size<=0||size>spec.max)return res.status(400).json({error:"Unsupported file type or file is too large. Photos: JPG, PNG or WEBP up to 15 MB. Videos: MP4, WEBM or MOV up to 100 MB."});
     const key=owner+"/"+id+"/"+crypto.randomUUID()+"."+spec.ext;
-    const command=new PutObjectCommand({Bucket:bucket,Key:key,ContentType:content_type,CacheControl:"public, max-age=31536000, immutable"});
+    const command=new PutObjectCommand({Bucket:bucket,Key:key,ContentType:content_type});
     const upload_url=await getSignedUrl(s3,command,{expiresIn:600});
     const public_url=process.env.AWS_ENDPOINT_URL_S3.replace(/\/$/,"")+"/"+bucket+"/"+key;
     return res.status(200).json({upload_url,public_url,object_key:key,media_type:spec.kind,content_type,size_bytes:size});
