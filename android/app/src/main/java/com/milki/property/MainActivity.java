@@ -53,7 +53,7 @@ public class MainActivity extends Activity {
                 }
             }
         });
-        web.loadUrl("https://milki-property.vercel.app/");
+        web.loadUrl("https://milki-property-git-feature-android-wrapper-preview-vercel-c7d7.vercel.app/");
     }
 
     @Override
