@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "MILKI PROPERTY",
+  "short_name": "MILKI",
+  "description": "Find, rent and list homes, land, commercial properties and vehicles.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f7f2",
+  "theme_color": "#123c35",
+  "categories": [
+    "business",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
