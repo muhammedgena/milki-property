@@ -28,7 +28,7 @@
       "Have a property to sell or rent?":"Qabeenya gurguruu ykn kireessuu qabdaa?","Reach people searching for their next home, land or business space.":"Namoota mana, lafaa ykn iddoo daldalaa barbaadan bira ga'i.",
       "Open owner dashboard ↗":"Daashboordii abbaa qabeenyaa bani ↗","About MILKI PROPERTY":"Waa'ee MILKI PROPERTY",
       "A clearer connection between property and people.":"Walitti dhufeenya ifa ta'e qabeenyaafi namoota gidduu.","MILKI PROPERTY is being built to make it easier to discover and advertise real estate opportunities in Ethiopia. Our goal is to make property information easier to find and owner connections more straightforward.":"MILKI PROPERTY carraawwan qabeenyaa Itoophiyaa keessatti argachuufi beeksisuun akka salphatuuf ijaaramaa jira. Kaayyoon keenya odeeffannoo qabeenyaa salphatti akka argamuufi abbootiin qabeenyaa salphatti akka wal qunnaman gochuudha.",
-      "Properties":"Qabeenya","List a property":"Qabeenya galmeessi","Get in touch":"Nu qunnamaa","Email us":"Imeelii nuuf ergaa","All property types":"Gosa qabeenyaa hunda"
+      "Properties":"Qabeenya","List a property":"Qabeenya galmeessi","Get in touch":"Nu qunnamaa","Email us":"Imeelii nuuf ergaa","All property types":"Gosa qabeenyaa hunda",
 
       "Your property dashboard":"Daashboordii qabeenyaa kee","Sign in or create an account to manage your property listings.":"Beeksisa qabeenyaa kee bulchuuf seeni ykn herrega bani.","SECURE OWNER AREA":"IDDOO ABBAA QABEENYAA NAGEENYA QABU","Private account":"Herrega dhuunfaa",
       "Sign in":"Seeni","Email":"Imeelii","Password":"Jecha icciitii","Forgot password?":"Jecha icciitii dagattee?","Create owner account":"Herrega abbaa qabeenyaa bani","Your name":"Maqaa kee","Create account":"Herrega bani","Verify your email":"Imeelii kee mirkaneessi","Enter the one-time code sent to your email address.":"Koodii yeroo tokkoof imeelii keetti ergame galchi.","6-digit code":"Koodii lakkoofsa 6 qabu","Verify email":"Imeelii mirkaneessi","Send a new code":"Koodii haaraa ergi","Sign out":"Ba'i",
@@ -60,7 +60,7 @@
       "Arrange a viewing":"ጉብኝት ያዘጋጁ","Speak directly, ask questions and arrange a visit before making a decision.":"በቀጥታ ይነጋገሩ፣ ጥያቄ ይጠይቁና ከመወሰንዎ በፊት ጉብኝት ያዘጋጁ።",
       "Have a property to sell or rent?":"ለመሸጥ ወይም ለማከራየት ንብረት አለዎት?","Reach people searching for their next home, land or business space.":"ቤት፣ መሬት ወይም የንግድ ቦታ የሚፈልጉ ሰዎችን ያግኙ።",
       "Open owner dashboard ↗":"የባለንብረት ዳሽቦርድ ይክፈቱ ↗","About MILKI PROPERTY":"ስለ MILKI PROPERTY",
-      "A clearer connection between property and people.":"በንብረትና በሰዎች መካከል ግልጽ ግንኙነት።","Properties":"ንብረቶች","List a property":"ንብረት ያስመዝግቡ","Get in touch":"ያግኙን","Email us":"ኢሜይል ይላኩ"
+      "A clearer connection between property and people.":"በንብረትና በሰዎች መካከል ግልጽ ግንኙነት።","Properties":"ንብረቶች","List a property":"ንብረት ያስመዝግቡ","Get in touch":"ያግኙን","Email us":"ኢሜይል ይላኩ",
 
       "Your property dashboard":"የንብረትዎ ዳሽቦርድ","Sign in or create an account to manage your property listings.":"የንብረት ማስታወቂያዎን ለማስተዳደር ይግቡ ወይም መለያ ይፍጠሩ።","SECURE OWNER AREA":"የባለንብረት ደህንነቱ የተጠበቀ ክፍል","Private account":"የግል መለያ",
       "Sign in":"ይግቡ","Email":"ኢሜይል","Password":"የይለፍ ቃል","Forgot password?":"የይለፍ ቃል ረሱ?","Create owner account":"የባለንብረት መለያ ይፍጠሩ","Your name":"ስምዎ","Create account":"መለያ ይፍጠሩ","Verify your email":"ኢሜይልዎን ያረጋግጡ","Enter the one-time code sent to your email address.":"ወደ ኢሜይልዎ የተላከውን አንድ ጊዜ የሚጠቀም ኮድ ያስገቡ።","6-digit code":"6 አሃዝ ኮድ","Verify email":"ኢሜይል ያረጋግጡ","Send a new code":"አዲስ ኮድ ይላኩ","Sign out":"ይውጡ",
