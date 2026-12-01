@@ -134,7 +134,7 @@ $("forgot-form").addEventListener("submit", async event => {
   try {
     const result = await auth.requestPasswordReset({
       email,
-      redirectTo: new URL("/reset-password.html", window.location.origin).toString()
+      redirectTo: new URL("/forgot-password.html", window.location.origin).toString()
     });
     if (result.error) throw new Error(result.error.message || "Could not request a password reset.");
     message("If an account exists for this email, a password reset link has been sent. Please check your inbox and spam folder.");
