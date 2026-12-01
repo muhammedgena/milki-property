@@ -16,7 +16,7 @@ main{padding:36px 0 70px}.heading{display:flex;justify-content:space-between;ali
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div class="brand">MILKI <span>PROPERTY</span> · ADMIN</div><a href="/">← Back to website</a></div></header>
+<header class="top"><div class="wrap"><div class="brand">MILKI <span>PROPERTY</span> · ADMIN</div><div style="display:flex;align-items:center;gap:16px"><select class="lang" aria-label="Language" style="border:1px solid #52746b;border-radius:8px;padding:8px;background:#123c35;color:white"><option>EN</option><option>OR</option><option>AM</option></select><a href="/">← Back to website</a></div></div></header>
 <main class="wrap">
 <div class="heading"><div><div class="eyebrow">PRIVATE MANAGEMENT AREA</div><h1>Admin Dashboard</h1><p class="sub">Review listings before they become visible to the public.</p></div><button id="signout" class="btn light hidden" type="button">Sign out</button></div>
 <p id="message" class="message" role="status" aria-live="polite"></p>
@@ -29,5 +29,6 @@ main{padding:36px 0 70px}.heading{display:flex;justify-content:space-between;ali
 <div id="listing-list" class="list"><div class="empty">Loading listings…</div></div>
 </section>
 </main>
+<script src="/language.js"></script>
 <script type="module" src="/admin.js"></script>
 </body></html>
