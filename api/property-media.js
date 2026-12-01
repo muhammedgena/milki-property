@@ -60,9 +60,14 @@ export default async function handler(req,res){
    return res.status(400).json({error:"Unknown media action."});
   }
   const mediaId=Number(req.query.id); if(!Number.isSafeInteger(mediaId)||mediaId<=0)return res.status(400).json({error:"Valid media ID required."});
-  const rows=await sql`DELETE FROM public.mp_property_media WHERE id=${mediaId} AND owner_id=${owner} RETURNING object_key`;
+  // Delete the object first so a storage failure never removes the database
+  // reference. If the database delete fails afterward, retrying is safe because
+  // S3-compatible DeleteObject is idempotent for an already-missing object.
+  const rows=await sql`SELECT object_key FROM public.mp_property_media WHERE id=${mediaId} AND owner_id=${owner} LIMIT 1`;
   if(!rows.length)return res.status(404).json({error:"Media not found."});
   await s3.send(new DeleteObjectCommand({Bucket:bucket,Key:rows[0].object_key}));
+  const deleted=await sql`DELETE FROM public.mp_property_media WHERE id=${mediaId} AND owner_id=${owner} RETURNING id`;
+  if(!deleted.length)return res.status(404).json({error:"Media not found."});
   return res.status(200).json({message:"Media deleted."});
  }catch(e){console.error("Property media API:",e?.message||"unknown");return res.status(503).json({error:"Could not process media. Check storage setup and try again."});}
 }
