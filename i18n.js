@@ -3,7 +3,7 @@
   const translations = {
     "Property opportunities across Ethiopia": ["Carraa qabeenyaa Itoophiyaa keessatti", "فرص عقارية في أنحاء إثيوبيا"],
     "Simple · Direct · Trusted": ["Salphaa · Ifa · Amanamaa", "بسيط · مباشر · موثوق"],
-    "Vehicles": [" konkolaattota", "المركبات"],
+    "Vehicles": ["Konkolaattota", "المركبات"],
     "Explore properties": ["Qabeenya ilaali", "استكشف العقارات"],
     "How it works": ["Akkaataa itti hojjetu", "كيف يعمل"],
     "About": ["Waa'ee", "حول"],
