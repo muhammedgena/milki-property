@@ -1,4 +1,4 @@
-import { createAuthClient } from "https://esm.sh/@neondatabase/auth@latest";
+import { createAuthClient } from "https://esm.sh/@neon/auth@latest";
 
 const authConfigResponse = await fetch("/api/auth-config", { headers: { Accept: "application/json" }, cache: "no-store" });
 if (!authConfigResponse.ok) throw new Error("Secure sign-in is temporarily unavailable.");
@@ -48,7 +48,7 @@ const message = (text, error=false) => { const el=$("owner-message"); el.textCon
 const hideMessage = () => { $("owner-message").className="owner-message"; };
 const showAuth = () => { $("owner-auth").classList.remove("owner-hidden"); $("owner-workspace").classList.add("owner-hidden"); };
 const showWorkspace = (user) => { $("owner-auth").classList.add("owner-hidden"); $("owner-workspace").classList.remove("owner-hidden"); $("owner-email").textContent=user.email || "Signed in"; $("owner-title").textContent="Welcome to your dashboard"; $("owner-subtitle").textContent="Add a property, manage your listings and follow review status."; $("owner-secure")?.classList.remove("owner-hidden"); loadMine(); };
-const getToken = async () => { const result=await auth.getSession(); if(result.error) throw new Error(result.error.message || "Could not restore your sign-in session."); const token=result.data?.session?.access_token; if(!token) throw new Error("Your session expired. Please sign in again."); return token; };
+const getToken = async () => { const result=await auth.token(); if(result.error || !result.data?.token) throw new Error(result.error?.message || "Your session expired. Please sign in again."); return result.data.token; };
 const api = async (method="GET", data=null, id=null) => { const token=await getToken(); const url="/api/my-properties"+(id?"?id="+encodeURIComponent(id):""); const res=await fetch(url,{method,headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json","Accept":"application/json"},body:data?JSON.stringify(data):undefined}); const out=await res.json().catch(()=>({})); if(!res.ok) throw new Error(out.error||"Request failed."); return out; };
 let mine=[];
 let editing=null;
