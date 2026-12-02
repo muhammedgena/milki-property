@@ -1,4 +1,4 @@
-import { createAuthClient } from "https://esm.sh/@neon/auth@latest";
+import { createAuthClient } from "https://esm.sh/@neondatabase/auth@latest";
 
 const authConfigResponse = await fetch("/api/auth-config", { headers: { Accept: "application/json" }, cache: "no-store" });
 if (!authConfigResponse.ok) throw new Error("Secure sign-in is temporarily unavailable.");
