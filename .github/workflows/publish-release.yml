@@ -1,0 +1,37 @@
+name: Publish MILKI PROPERTY APK Release
+
+on:
+  workflow_run:
+    workflows: ["MILKI PROPERTY Signed Android Release"]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'feature/android-wrapper-preview'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download signed APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: MILKI-PROPERTY-SIGNED-APK-v1.1
+          path: release-assets
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Publish permanent GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: milki-property-build-${{ github.event.workflow_run.id }}
+          name: Milki Property APK - Build ${{ github.event.workflow_run.run_number }}
+          body: |
+            Signed Milki Property Android APK.
+            Built from feature/android-wrapper-preview and signature verified.
+            Source workflow run: ${{ github.event.workflow_run.html_url }}
+          files: release-assets/*.apk
+          draft: false
+          prerelease: false
