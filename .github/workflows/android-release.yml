@@ -2,6 +2,8 @@ name: MILKI PROPERTY Signed Android Release
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/android-wrapper-preview]
 
 permissions:
   contents: read
